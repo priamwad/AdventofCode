@@ -34,11 +34,12 @@ static int solveProblemPart1()
     // when v goes to b, v's value is bigger so we know we need to make repeat
     // to solve this we can go from v back to v which is 6 but then go backwards which is 
     // v's value - b's value so 6 - 1 = 5
-    var pattern = new Dictionary<char, int> {{'r',0},{'o',1},{'y',2},{'g',3},{'b',4},{'v',5}};
+    var pattern = new Dictionary<char, int> { { 'r', 0 }, { 'o', 1 }, { 'y', 2 }, { 'g', 3 }, { 'b', 4 }, { 'v', 5 } };
     var charArray = readThroughInput()[0].ToCharArray();
     int count = 0;
     char currentState = 'r';
-    foreach (char nextState in charArray){
+    foreach (char nextState in charArray)
+    {
         int currentStateValue = pattern[currentState];
         int nextStateValue = pattern[nextState];
         if (currentState == nextState)
@@ -51,12 +52,13 @@ static int solveProblemPart1()
             count += nextStateValue - currentStateValue;
             currentState = nextState;
 
-        }else if (currentStateValue > nextStateValue)
+        }
+        else if (currentStateValue > nextStateValue)
         {
             count += nextStateValue - currentStateValue + 6;
-            currentState = nextState; 
+            currentState = nextState;
         }
-        
+
     }
     return count;
 }
@@ -81,11 +83,12 @@ static int solveProblemPart2()
     }
     int count = 0;
     char currentState = 'r';
- 
+
     // run through the frequencies hashmap
-    foreach (var(key,value) in frequencies)
-    { 
-        for (int i = 0; i < value; i++){
+    foreach (var (key, value) in frequencies)
+    {
+        for (int i = 0; i < value; i++)
+        {
             Console.WriteLine($"{currentState},{key}");
             int currentStateValue = pattern[currentState];
             int nextStateValue = pattern[key];
@@ -97,7 +100,7 @@ static int solveProblemPart2()
             }
             else if (currentStateValue < nextStateValue)
             {
-                Console.WriteLine($"distance is {nextStateValue - currentStateValue}");   
+                Console.WriteLine($"distance is {nextStateValue - currentStateValue}");
                 count += nextStateValue - currentStateValue;
                 currentState = key;
             }

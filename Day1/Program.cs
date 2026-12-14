@@ -28,10 +28,11 @@ static List<String> readThroughInput()
 static int solveProblemPart1()
 {
     var inputs = readThroughInput();
-    if (inputs.Count  == 0)
+    if (inputs.Count == 0)
     {
         return 0;
-    }else if(inputs.Count == 3)
+    }
+    else if (inputs.Count == 3)
     {
         return int.Parse(inputs[0]) * int.Parse(inputs[1]) * int.Parse(inputs[2]);
     }
@@ -59,7 +60,7 @@ static int solveProblemPart1()
         foreach (var (key, value) in parseInputs)
         {
             Console.WriteLine($"{key} {value}");
-            if(value > first)
+            if (value > first)
             {
                 third = second;
                 tnum = snum;
@@ -67,13 +68,15 @@ static int solveProblemPart1()
                 snum = fnum;
                 first = value;
                 fnum = key;
-            }else if (value > second)
+            }
+            else if (value > second)
             {
                 third = second;
                 tnum = snum;
                 second = value;
                 snum = key;
-            }else if (value > third)
+            }
+            else if (value > third)
             {
                 third = value;
                 tnum = key;
